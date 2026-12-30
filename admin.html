@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单管理 · 秦记肉夹馍</title>
+  <link rel="icon" href="assets/brand.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body class="admin">
+  <header class="site-head">
+    <div class="wrap head-row">
+      <div class="brand"><img src="assets/brand.svg" alt="" width="48" height="48">秦记肉夹馍</div>
+      <nav><a href="index.html" target="_blank" rel="noopener"><i data-icon="store" aria-hidden="true"></i>顾客点单</a></nav>
+    </div>
+  </header>
+  <main class="wrap dashboard">
+    <div class="row">
+      <h1>订单管理</h1>
+      <button id="sound" class="outline" aria-pressed="false"><i data-icon="muted" aria-hidden="true"></i>开启声音</button>
+    </div>
+    <div class="stats panel" aria-live="polite">
+      <div><span>待处理订单</span><strong id="pending-count">0</strong>单</div>
+      <div><span>待制作数量</span><strong id="pending-qty">0</strong>个</div>
+      <div><span>全部商品数量</span><strong id="all-qty">0</strong>个</div>
+    </div>
+    <div class="tools">
+      <button id="simulate" class="primary"><i data-icon="plus" aria-hidden="true"></i>模拟新订单</button>
+      <button id="test" class="outline"><i data-icon="volume" aria-hidden="true"></i>测试提示音</button>
+      <button id="clear" class="text-btn"><i data-icon="trash" aria-hidden="true"></i>清除演示数据</button>
+    </div>
+    <p id="sound-hint" class="hint">首次使用请点「开启声音」，新订单将自动进入列表。</p>
+    <div class="tabs">
+      <button id="pending" aria-pressed="true">待处理 <span>0</span></button>
+      <button id="done" aria-pressed="false">已完成 <span>0</span></button>
+      <small>按提交时间从早到晚</small>
+    </div>
+    <div id="orders"></div>
+    <p class="disclaimer"><i data-icon="shield" aria-hidden="true"></i>本地演示，同一浏览器内同步订单</p>
+  </main>
+  <dialog id="confirm-clear" aria-labelledby="clear-title">
+    <h2 id="clear-title">清除全部演示订单？</h2>
+    <p>将删除本浏览器内的待处理订单、已完成订单和顾客凭证。此操作无法撤销，取餐号将继续顺排。</p>
+    <div class="dialog-actions"><button class="outline" id="cancel">取消</button><button class="primary" id="confirm">确认清除</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

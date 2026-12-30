@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>自助点单 · 秦记肉夹馍</title>
+  <link rel="icon" href="assets/brand.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/shared.js"></script>
+  <script defer src="js/customer.js"></script>
+</head>
+<body class="customer">
+  <header class="site-head">
+    <div class="wrap head-row">
+      <div class="brand"><img src="assets/brand.svg" alt="" width="48" height="48">秦记肉夹馍</div>
+      <span class="open">营业中</span>
+      <nav>
+        <button id="history-btn"><i data-icon="receipt" aria-hidden="true"></i>我的订单<span id="history-dot" hidden></span></button>
+        <a href="admin.html" target="_blank" rel="noopener"><i data-icon="store" aria-hidden="true"></i>老板端</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="menu" class="menu panel">
+      <section class="hero">
+        <img class="product" src="assets/roujiamo.png" alt="白吉馍夹着切碎的腊汁肉和青椒">
+        <div class="caption">
+          <h1>腊汁肉夹馍<span class="seal">招牌</span></h1>
+          <p>现烤白吉馍<span>·</span>慢卤腊汁肉</p>
+        </div>
+      </section>
+      <form id="order-form">
+        <section class="quantity row">
+          <div>
+            <h2>购买数量</h2>
+            <div class="price"><em>¥</em>10<small>/ 个</small></div>
+          </div>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="减少数量" disabled><i data-icon="minus" aria-hidden="true"></i></button>
+            <output id="quantity">1</output>
+            <button type="button" id="plus" aria-label="增加数量"><i data-icon="plus" aria-hidden="true"></i></button>
+          </div>
+        </section>
+        <section>
+          <h2>口味偏好<small>可多选</small></h2>
+          <div class="choices">
+            <button type="button" class="choice" aria-pressed="false" data-group="green"><span class="ingredient omit"><img src="assets/pepper.svg" alt=""></span>不要青椒</button>
+            <button type="button" class="choice" aria-pressed="false" data-group="chili"><span class="ingredient omit"><img src="assets/chili.svg" alt=""></span>不要辣椒</button>
+            <button type="button" class="choice" aria-pressed="false" data-group="chili"><span class="ingredient"><img src="assets/chili.svg" alt=""></span>少放辣椒</button>
+            <button type="button" class="choice" aria-pressed="false" data-group="meat"><span class="ingredient"><img src="assets/belly.svg" alt=""></span>多肥肉</button>
+            <button type="button" class="choice" aria-pressed="false" data-group="meat"><span class="ingredient"><img src="assets/lean.svg" alt=""></span>多瘦肉</button>
+            <button type="button" class="choice" aria-pressed="false" data-group="meat"><span class="ingredient"><img src="assets/mixed.svg" alt=""></span>半肥半瘦</button>
+          </div>
+        </section>
+        <section>
+          <h2><label for="note">订单备注</label><small>选填</small></h2>
+          <div class="note-box">
+            <textarea id="note" rows="2" maxlength="80" placeholder="例如：不要香菜，两个分开装"></textarea>
+            <span id="counter">0/80</span>
+          </div>
+        </section>
+        <section class="checkout row">
+          <div class="total">合计 <span><em>¥</em><output id="total">10</output></span></div>
+          <button class="primary" type="submit">提交订单<i data-icon="arrow" aria-hidden="true"></i></button>
+        </section>
+      </form>
+    </div>
+    <p class="disclaimer" id="mode"><i data-icon="shield" aria-hidden="true"></i>演示模式，仅模拟支付，不会实际扣款</p>
+    <section id="payment" class="ticket panel" hidden>
+      <button id="back" class="text-btn"><i data-icon="back" aria-hidden="true"></i>返回修改</button>
+      <h1>确认订单</h1>
+      <div class="notice"><i data-icon="shield" aria-hidden="true"></i>模拟支付演示，不会实际扣款</div>
+      <div class="mini-food"><img src="assets/roujiamo.png" alt=""><div><strong>腊汁肉夹馍</strong><small>¥10 / 个</small></div><b id="pay-qty"></b></div>
+      <dl id="pay-info"></dl>
+      <div class="pay-bottom">
+        <div class="row">应付金额<strong id="pay-total"></strong></div>
+        <button class="primary" id="pay">确认模拟付款</button>
+      </div>
+    </section>
+    <section id="receipt" class="ticket panel" hidden>
+      <div class="receipt-head">
+        <span class="paid"><i data-icon="check" aria-hidden="true"></i>已付款（模拟）</span>
+        <h1>取餐号</h1>
+        <div id="pickup"></div>
+        <p id="progress" role="status"></p>
+      </div>
+      <dl id="receipt-info"></dl>
+      <button id="again" class="primary">再下一单</button>
+      <p class="hint">关闭页面后，可在本浏览器的“我的订单”中查看</p>
+    </section>
+  </main>
+  <dialog id="history" aria-labelledby="history-title">
+    <div class="row"><h2 id="history-title">我的订单</h2><button class="close" aria-label="关闭订单列表"><i data-icon="close" aria-hidden="true"></i></button></div>
+    <div id="history-list"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
