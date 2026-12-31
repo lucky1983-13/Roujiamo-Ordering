@@ -98,7 +98,7 @@ const orders = (() => {
     }
     while (localStorage.getItem(record + id)) id = String(++serial).padStart(3, '0');
     const order = {
-      ...draft, id, amount: draft.qty * price, paid: true, done: false, created: Date.now()
+      ...draft, id, amount: draft.qty * price, done: false, created: Date.now()
     };
     localStorage.setItem(numberKey, String(serial));
     localStorage.setItem(record + id, JSON.stringify(order));

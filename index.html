@@ -65,24 +65,25 @@
         </section>
       </form>
     </div>
-    <p class="disclaimer" id="mode"><i data-icon="shield" aria-hidden="true"></i>演示模式，仅模拟支付，不会实际扣款</p>
-    <section id="payment" class="ticket panel" hidden>
+    <p class="disclaimer" id="mode"><i data-icon="shield" aria-hidden="true"></i>本地演示，取餐时到摊位扫码付款</p>
+    <section id="confirmation" class="ticket panel" hidden>
       <button id="back" class="text-btn"><i data-icon="back" aria-hidden="true"></i>返回修改</button>
       <h1>确认订单</h1>
-      <div class="notice"><i data-icon="shield" aria-hidden="true"></i>模拟支付演示，不会实际扣款</div>
-      <div class="mini-food"><img src="assets/roujiamo.png" alt=""><div><strong>腊汁肉夹馍</strong><small>¥10 / 个</small></div><b id="pay-qty"></b></div>
-      <dl id="pay-info"></dl>
-      <div class="pay-bottom">
-        <div class="row">应付金额<strong id="pay-total"></strong></div>
-        <button class="primary" id="pay">确认模拟付款</button>
+      <div class="notice"><i data-icon="shield" aria-hidden="true"></i>请于取餐时使用老板原有的收款码付款。</div>
+      <div class="mini-food"><img src="assets/roujiamo.png" alt=""><div><strong>腊汁肉夹馍</strong><small>¥10 / 个</small></div><b id="confirm-qty"></b></div>
+      <dl id="confirm-info"></dl>
+      <div class="confirm-bottom">
+        <div class="row">应付金额<strong id="confirm-total"></strong></div>
+        <button class="primary" id="take-number">确认取号</button>
       </div>
     </section>
     <section id="receipt" class="ticket panel" hidden>
       <div class="receipt-head">
-        <span class="paid"><i data-icon="check" aria-hidden="true"></i>已付款（模拟）</span>
+        <span class="pickup-success"><i data-icon="check" aria-hidden="true"></i>取号成功</span>
         <h1>取餐号</h1>
         <div id="pickup"></div>
         <p id="progress" role="status"></p>
+        <p class="hint">请于取餐时使用老板原有的收款码付款。</p>
       </div>
       <dl id="receipt-info"></dl>
       <button id="again" class="primary">再下一单</button>

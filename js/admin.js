@@ -97,7 +97,7 @@ function orderCard(order) {
   if (order.note) card.append(element('p', 'customer-note', '备注：' + order.note));
   const meta = element('div', 'row meta');
   meta.append(element('time', '', formatTime(order.created)),
-    element('span', 'finished', '已付款（模拟）¥' + order.amount));
+    element('span', 'finished', '应付金额 ¥' + order.amount));
   card.append(meta);
   if (!order.done) {
     const finish = element('button', 'primary');
@@ -131,7 +131,7 @@ function render() {
     const empty = element('div', 'empty panel');
     empty.innerHTML = icon('receipt');
     empty.append(element('h2', '', showDone ? '暂无已完成订单' : '暂无待处理订单'),
-      element('p', '', showDone ? '完成的订单将保留在这里' : '顾客模拟付款后，订单会自动显示在这里'));
+      element('p', '', showDone ? '完成的订单将保留在这里' : '顾客确认取号后，订单会自动显示在这里'));
     container.append(empty);
   }
 }

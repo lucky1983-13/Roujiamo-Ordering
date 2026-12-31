@@ -63,7 +63,7 @@ nav button::after { content: ""; position: absolute; right: -23px; height: 18px;
 .caption p span { margin-inline: 12px }
 #order-form { display: grid; gap: 26px; padding: 36px clamp(26px,3.3vw,46px) 40px }
 .quantity { border-bottom: 1px solid var(--line); padding-bottom: 23px }
-.price,.total span,#pay-total { font: bold 36px/1.1 Arial,sans-serif; color: var(--red); font-variant-numeric: tabular-nums }
+.price,.total span,#confirm-total { font: bold 36px/1.1 Arial,sans-serif; color: var(--red); font-variant-numeric: tabular-nums }
 .price { margin-top: 7px }
 em { font: bold .61em/1 Arial,sans-serif; margin-right: 3px }
 small { color: var(--muted); font-size: 14px; font-weight: 400 }
@@ -108,10 +108,10 @@ textarea:focus { outline: none; border-color: var(--red) }
   .history-entry:hover { background: var(--soft) }
 }
 
-/* Payment, pickup ticket and history */
+/* Order confirmation, pickup ticket and history */
 .ticket { max-width: 505px; margin: auto; padding: 30px 36px }
 .ticket h1 { margin: 12px 0 18px }
-.notice,.paid { display: flex; align-items: center; gap: 7px; font-weight: 500 }
+.notice,.pickup-success { display: flex; align-items: center; gap: 7px; font-weight: 500 }
 .notice { padding: 12px; border-radius: 10px; background: #fff2df; color: #9e450f; font-size: 15px }
 .mini-food { display: flex; align-items: center; gap: 16px; margin: 24px 0 0; padding-bottom: 22px; border-bottom: 1px solid var(--line); font-size: 18px }
 .mini-food img { width: 76px; height: 68px; object-fit: cover; border-radius: 10px }
@@ -120,12 +120,12 @@ textarea:focus { outline: none; border-color: var(--red) }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 16px; padding: 24px 0 }
 dt { color: var(--muted) }
 dd { text-align: right; overflow-wrap: anywhere; white-space: pre-wrap }
-.pay-bottom { padding-top: 22px; border-top: 1px dashed #dfd6cc }
-.pay-bottom .row { margin-bottom: 24px; font-size: 18px; font-weight: bold }
+.confirm-bottom { padding-top: 22px; border-top: 1px dashed #dfd6cc }
+.confirm-bottom .row { margin-bottom: 24px; font-size: 18px; font-weight: bold }
 .ticket .primary { width: 100%; min-height: 54px; font-size: 18px }
 .receipt-head { text-align: center; padding-bottom: 24px; border-bottom: 1px dashed #dfd6cc }
-.paid { color: var(--green); justify-content: center }
-.paid .icon { color: white; background: var(--green); border-radius: 50%; padding: 3px; stroke-width: 3 }
+.pickup-success { color: var(--green); justify-content: center }
+.pickup-success .icon { color: white; background: var(--green); border-radius: 50%; padding: 3px; stroke-width: 3 }
 .receipt-head h1 { font-size: 18px; margin: 21px 0 0 }
 #pickup { font: 800 clamp(38px,11vw,69px)/1.2 Arial; letter-spacing: 2px; color: var(--red); overflow-wrap: anywhere }
 #progress { font-size: 17px; margin-top: 6px }

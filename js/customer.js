@@ -3,7 +3,7 @@
 let qty = 1;
 let draft;
 let mine = [];
-let paying = false;
+let submitting = false;
 const choices = [...document.querySelectorAll('.choice')];
 const selected = btn => btn.getAttribute('aria-pressed') === 'true';
 for (const btn of choices) {
@@ -37,7 +37,7 @@ function preferences(order) {
   return [['口味偏好', order.tags.join('、') || '默认口味'], ['订单备注', order.note || '无']];
 }
 function showView(name) {
-  for (const id of ['menu', 'payment', 'receipt', 'mode']) {
+  for (const id of ['menu', 'confirmation', 'receipt', 'mode']) {
     $('#' + id).hidden = !(id === name || (name === 'menu' && id === 'mode'));
   }
 }
@@ -47,17 +47,17 @@ function renderReceipt(order) {
   $('#progress').classList.toggle('finished', order.done);
   details('#receipt-info', [
     ['订单编号', order.id], ['腊汁肉夹馍', order.qty + ' 个'], ...preferences(order),
-    ['实付金额（模拟）', '¥' + order.amount], ['下单时间', formatTime(order.created)]
+    ['应付金额', '¥' + order.amount], ['下单时间', formatTime(order.created)]
   ]);
 }
 function route() {
   if ($('#history').open) $('#history').close();
   const hash = location.hash;
-  if (hash === '#pay' && draft) {
-    $('#pay-qty').textContent = '× ' + draft.qty;
-    details('#pay-info', preferences(draft));
-    $('#pay-total').textContent = '¥' + draft.qty * price;
-    showView('payment');
+  if (hash === '#confirm' && draft) {
+    $('#confirm-qty').textContent = '× ' + draft.qty;
+    details('#confirm-info', preferences(draft));
+    $('#confirm-total').textContent = '¥' + draft.qty * price;
+    showView('confirmation');
   } else if (hash.startsWith('#order/')) {
     const order = mine.find(item => item.id === hash.slice(7));
     if (order) {
@@ -86,16 +86,16 @@ $('#order-form').onsubmit = event => {
     qty, tags: choices.filter(selected).map(btn => btn.textContent),
     note: $('#note').value.trim(), source: 'customer'
   };
-  go('#pay');
+  go('#confirm');
 };
 $('#back').onclick = () => go('', true);
-$('#pay').onclick = async () => {
-  if (!draft || paying) return;
-  paying = true;
-  $('#pay').disabled = true;
+$('#take-number').onclick = async () => {
+  if (!draft || submitting) return;
+  submitting = true;
+  $('#take-number').disabled = true;
   const order = await orders.create(draft);
-  paying = false;
-  $('#pay').disabled = false;
+  submitting = false;
+  $('#take-number').disabled = false;
   if (!order) return;
   draft = null;
   updateQuantity(1);
@@ -109,7 +109,7 @@ $('#again').onclick = () => go('', true);
 function renderHistory() {
   const list = $('#history-list');
   list.replaceChildren();
-  if (!mine.length) list.append(element('p', 'empty', '暂无订单，模拟付款后即可在这里查看'));
+  if (!mine.length) list.append(element('p', 'empty', '暂无订单，确认取号后即可在这里查看'));
   for (const order of mine) {
     const button = element('button', 'history-entry row');
     const summary = element('div', '');
